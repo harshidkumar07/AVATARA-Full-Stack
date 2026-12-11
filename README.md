@@ -8,11 +8,11 @@ The project focuses on bringing thoughtful interface design and practical full-s
 
 ## Preview
 
-![AVATARA Homepage](screenshots/homepage.png)
+![AVATARA Homepage](screenshots/homepage.jpg)
 
-![Residences](screenshots/residences.png)
+![Residences](screenshots/residences.jpg)
 
-![Journal](screenshots/journal.png)
+![Journal](screenshots/journal.jpg)
 
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
