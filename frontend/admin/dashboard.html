@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <title>Dashboard | AVATARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a href="../index.html" class="brand"> AVATARA<span>.</span> </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-section="overview">
+            <span class="nav-icon">⌂</span>
+            Overview
+          </button>
+
+          <button class="nav-link" data-section="enquiries">
+            <span class="nav-icon">▤</span>
+            Enquiries
+            <span class="nav-count" id="sidebarEnquiryCount">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="admin-profile">
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-info">
+              <strong id="adminName">Administrator</strong>
+              <span>Admin Account</span>
+            </div>
+          </div>
+
+          <button id="logoutButton" class="logout-button">
+            <span>↗</span> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <span class="topbar-label">AVATARA MANAGEMENT</span>
+            <h1 id="pageTitle">Overview</h1>
+          </div>
+
+          <div class="topbar-right">
+            <span class="system-status">
+              <span class="status-dot"></span>
+              System Active
+            </span>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section id="overviewSection" class="dashboard-section">
+          <div class="welcome-section">
+            <div>
+              <span class="section-eyebrow">YOUR WORKSPACE</span>
+              <h2>Welcome back.</h2>
+              <p>Here's an overview of your enquiries and activity.</p>
+            </div>
+
+            <span id="currentDate" class="current-date"></span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">TOTAL ENQUIRIES</span>
+              <strong id="totalEnquiries">0</strong>
+              <span class="stat-description">All received enquiries</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">NEW ENQUIRIES</span>
+              <strong id="newEnquiries">0</strong>
+              <span class="stat-description">Awaiting your response</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">CONTACTED</span>
+              <strong id="contactedEnquiries">0</strong>
+              <span class="stat-description">Currently in progress</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">COMPLETED</span>
+              <strong id="completedEnquiries">0</strong>
+              <span class="stat-description">Successfully handled</span>
+            </article>
+          </div>
+
+          <div class="content-card recent-card">
+            <div class="card-heading">
+              <div>
+                <span class="section-eyebrow">LATEST ACTIVITY</span>
+                <h3>Recent enquiries</h3>
+              </div>
+
+              <button class="text-button" data-section="enquiries">
+                View all <span>↗</span>
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>NAME</th>
+                    <th>RESIDENCE</th>
+                    <th>DATE</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recentEnquiries">
+                  <tr>
+                    <td colspan="4" class="table-message">
+                      Loading enquiries...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Enquiries -->
+        <section id="enquiriesSection" class="dashboard-section" hidden>
+          <div class="welcome-section">
+            <div>
+              <span class="section-eyebrow">CLIENT MANAGEMENT</span>
+              <h2>Enquiries</h2>
+              <p>Manage and review all incoming client enquiries.</p>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="enquiry-toolbar">
+              <div>
+                <span class="section-eyebrow">ALL RECORDS</span>
+                <h3>Client enquiries</h3>
+              </div>
+
+              <div class="toolbar-controls">
+                <input
+                  type="search"
+                  id="enquirySearch"
+                  placeholder="Search enquiries..."
+                  aria-label="Search enquiries"
+                />
+
+                <select id="statusFilter" aria-label="Filter by status">
+                  <option value="ALL">All statuses</option>
+                  <option value="NEW">New</option>
+                  <option value="CONTACTED">Contacted</option>
+                  <option value="COMPLETED">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>CLIENT</th>
+                    <th>RESIDENCE</th>
+                    <th>PHONE</th>
+                    <th>DATE</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+
+                <tbody id="enquiriesTable">
+                  <tr>
+                    <td colspan="6" class="table-message">
+                      Loading enquiries...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="enquiryCount" class="table-footer">0 enquiries</div>
+          </div>
+        </section>
+
+        <!-- Enquiry details -->
+        <div id="enquiryModal" class="modal" hidden>
+          <div class="modal-backdrop" data-close-modal></div>
+
+          <div class="modal-content">
+            <div class="modal-header">
+              <div>
+                <span class="section-eyebrow">CLIENT INFORMATION</span>
+                <h2>Enquiry details</h2>
+              </div>
+
+              <button id="closeModal" class="close-button" aria-label="Close">
+                ×
+              </button>
+            </div>
+
+            <div id="enquiryDetails" class="enquiry-details"></div>
+          </div>
+        </div>
+
+        <div
+          id="dashboardMessage"
+          class="dashboard-message"
+          role="status"
+        ></div>
+      </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

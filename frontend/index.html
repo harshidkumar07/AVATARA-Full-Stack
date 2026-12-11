@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AVATARA presents a curated world of extraordinary residences, architecture and destinations."
+    />
+    <meta name="theme-color" content="#080A0B" />
+    <title>AVATARA | Spaces Beyond Ordinary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navigation" id="home" aria-label="Main navigation">
+      <div class="nav-logo">
+        <a href="#home" aria-label="AVATARA home">AVATARA</a>
+      </div>
+
+      <div class="nav-menu">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          MENU
+        </button>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#home">Home</a>
+          <a href="#residences">Residences</a>
+          <a href="#experience">Experience</a>
+          <a href="#destinations">Destinations</a>
+          <a href="#journal">Journal</a>
+          <a href="#enquiries">Enquiries</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="hero-label">EXCEPTIONAL RESIDENCES</p>
+
+          <h1 class="hero-title" id="hero-title">Spaces Beyond Ordinary.</h1>
+
+          <p class="hero-description">
+            A curated world of extraordinary residences, architecture and
+            destinations.
+          </p>
+
+          <a href="#residences" class="hero-cta"> Explore Residences </a>
+        </div>
+      </section>
+
+      <!-- Residences -->
+      <section class="residences" id="residences">
+        <div class="section-heading">
+          <p>THE AVATARA COLLECTION</p>
+
+          <h2>Exceptional Residences</h2>
+
+          <p>
+            Discover a curated collection of extraordinary homes, each defined
+            by its own character, architecture and sense of place.
+          </p>
+        </div>
+
+        <div class="residence-grid">
+          <article class="residence-item">
+            <div class="residence-image" aria-hidden="true"></div>
+
+            <div class="residence-info">
+              <h3>Coastal Residence</h3>
+              <p>Goa, India</p>
+
+              <a
+                href="#enquiry-modal"
+                class="residence-enquiry"
+                data-residence="Coastal Residence"
+                aria-haspopup="dialog"
+              >
+                Discover Residence
+              </a>
+            </div>
+          </article>
+
+          <article class="residence-item">
+            <div class="residence-image" aria-hidden="true"></div>
+
+            <div class="residence-info">
+              <h3>Mountain Residence</h3>
+              <p>Himalayas, India</p>
+
+              <a
+                href="#enquiry-modal"
+                class="residence-enquiry"
+                data-residence="Mountain Residence"
+                aria-haspopup="dialog"
+              >
+                Discover Residence
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="experience" id="experience">
+        <div class="section-heading">
+          <p>THE ART OF LIVING</p>
+
+          <h2>An Experience Beyond Expectations</h2>
+
+          <p>
+            Every residence is thoughtfully designed to bring together
+            architecture, comfort and exceptional living.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-item">
+            <h3>Private Wellness</h3>
+            <p>Personal spaces for relaxation and rejuvenation.</p>
+          </article>
+
+          <article class="experience-item">
+            <h3>Architectural Excellence</h3>
+            <p>Thoughtfully designed spaces with distinctive character.</p>
+          </article>
+
+          <article class="experience-item">
+            <h3>Intelligent Living</h3>
+            <p>Seamless technology and modern convenience.</p>
+          </article>
+
+          <article class="experience-item">
+            <h3>Private Retreats</h3>
+            <p>Gardens, terraces and spaces designed for privacy.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Destinations -->
+      <section class="destinations" id="destinations">
+        <div class="section-heading">
+          <p>A WORLD OF POSSIBILITIES</p>
+
+          <h2>Exceptional Destinations</h2>
+
+          <p>
+            Discover extraordinary residences set in remarkable locations across
+            India and beyond.
+          </p>
+        </div>
+
+        <div class="destination-grid">
+          <article class="destination-item">
+            <h3>Coastal Escapes</h3>
+            <p>Goa</p>
+          </article>
+
+          <article class="destination-item">
+            <h3>Mountain Retreats</h3>
+            <p>Himalayas</p>
+          </article>
+
+          <article class="destination-item">
+            <h3>Urban Residences</h3>
+            <p>Dubai</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Philosophy -->
+      <section class="philosophy" id="philosophy">
+        <div class="section-heading">
+          <p>OUR PHILOSOPHY</p>
+
+          <h2>More Than a Place to Live</h2>
+
+          <p>
+            A home is more than an address. It is an expression of identity,
+            architecture and the way we choose to live. At AVATARA, we celebrate
+            spaces that inspire, connect and leave a lasting impression.
+          </p>
+        </div>
+
+        <div class="philosophy-image" aria-hidden="true"></div>
+      </section>
+
+      <!-- Journal -->
+      <section class="journal" id="journal">
+        <div class="section-heading">
+          <p>PERSPECTIVES &amp; INSPIRATION</p>
+
+          <h2>The Journal</h2>
+
+          <p>
+            Ideas, perspectives and stories exploring the evolving world of
+            architecture, design and exceptional living.
+          </p>
+        </div>
+
+        <div class="journal-grid">
+          <article class="journal-item">
+            <div class="journal-image" aria-hidden="true"></div>
+
+            <h3>The Future of Luxury Architecture</h3>
+
+            <p>
+              Exploring the forms, materials and ideas shaping tomorrow's
+              extraordinary homes.
+            </p>
+
+            <button
+              class="journal-read"
+              type="button"
+              data-article="0"
+              aria-label="Read The Future of Luxury Architecture"
+            >
+              READ ARTICLE <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="journal-item">
+            <div class="journal-image" aria-hidden="true"></div>
+
+            <h3>Designing Around Nature</h3>
+            <p>
+              Discovering the harmony between architecture, landscape and the
+              natural world.
+            </p>
+
+            <button
+              class="journal-read"
+              type="button"
+              data-article="1"
+              aria-label="Read Designing Around Nature"
+            >
+              READ ARTICLE <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="journal-item">
+            <div class="journal-image" aria-hidden="true"></div>
+
+            <h3>The Art of Minimalist Living</h3>
+            <p>
+              Finding beauty in simplicity, thoughtful details and purposeful
+              spaces.
+            </p>
+
+            <button
+              class="journal-read"
+              type="button"
+              data-article="2"
+              aria-label="Read The Art of Minimalist Living"
+            >
+              READ ARTICLE <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Editorial Reading View -->
+      <section
+        class="journal-reader"
+        id="journal-reader"
+        aria-hidden="true"
+        aria-label="AVATARA Journal article"
+        inert
+      >
+        <div class="journal-reader-nav">
+          <button class="journal-back" type="button">← BACK TO JOURNAL</button>
+
+          <span>AVATARA JOURNAL</span>
+        </div>
+
+        <article class="journal-reader-content">
+          <p class="journal-reader-category">ARCHITECTURE &amp; DESIGN</p>
+          <h1 id="journal-reader-title" tabindex="-1"></h1>
+          <p class="journal-reader-intro" id="journal-reader-intro"></p>
+
+          <div
+            class="journal-reader-image"
+            id="journal-reader-image"
+            aria-hidden="true"
+          ></div>
+
+          <div class="journal-reader-body" id="journal-reader-body"></div>
+        </article>
+      </section>
+
+      <!-- Private Enquiries -->
+      <section class="enquiries" id="enquiries">
+        <div class="enquiries-content">
+          <p>BEGIN YOUR JOURNEY</p>
+
+          <h2>Your Next Chapter Begins Here.</h2>
+
+          <p>
+            Discover a residence that reflects your aspirations. Connect with
+            AVATARA for a more personal approach to exceptional living.
+          </p>
+
+          <a href="#enquiry-modal" id="open-enquiry" aria-haspopup="dialog">
+            Enquire Privately
+          </a>
+        </div>
+      </section>
+
+      <!-- Private Enquiry Popup -->
+      <div class="enquiry-modal" id="enquiry-modal" aria-hidden="true" inert>
+        <div
+          class="enquiry-modal-content"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="enquiry-title"
+          aria-describedby="enquiry-description"
+        >
+          <button
+            class="enquiry-close"
+            type="button"
+            aria-label="Close enquiry form"
+          >
+            &times;
+          </button>
+
+          <p class="enquiry-label">A PRIVATE CONVERSATION</p>
+
+          <h2 id="enquiry-title">Let's Begin.</h2>
+
+          <p class="enquiry-description" id="enquiry-description">
+            Share a few details and our team will be in touch.
+          </p>
+
+          <form id="enquiry-form">
+            <div class="form-group">
+              <label for="enquiry-name">Full Name</label>
+
+              <input
+                type="text"
+                id="enquiry-name"
+                name="name"
+                placeholder="Your name"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-email">Email Address</label>
+
+              <input
+                type="email"
+                id="enquiry-email"
+                name="email"
+                placeholder="Your email"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-phone">Phone Number (Optional)</label>
+
+              <input
+                type="tel"
+                id="enquiry-phone"
+                name="phone"
+                placeholder="Your phone number"
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-interest">Residence of Interest</label>
+
+              <select id="enquiry-interest" name="interest" required>
+                <option value="">Select a residence</option>
+                <option value="Coastal Residence">Coastal Residence</option>
+                <option value="Mountain Residence">Mountain Residence</option>
+                <option value="Bespoke Architecture">
+                  Bespoke Architecture
+                </option>
+                <option value="Other Enquiry">Other Enquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-message">Your Message</label>
+
+              <textarea
+                id="enquiry-message"
+                name="message"
+                rows="3"
+                placeholder="Tell us what you have in mind..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="enquiry-submit">SEND ENQUIRY</button>
+
+            <p
+              class="enquiry-success"
+              id="enquiry-success"
+              role="status"
+              aria-live="polite"
+            >
+              TThank you. Your enquiry has been received successfully.
+            </p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="footer-brand">
+        <a href="#home">AVATARA</a>
+
+        <p>Spaces Beyond Ordinary.</p>
+      </div>
+
+      <div class="footer-explore">
+        <h3>EXPLORE</h3>
+
+        <a href="#home">Home</a>
+        <a href="#residences">Residences</a>
+        <a href="#experience">The Experience</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#philosophy">Our Philosophy</a>
+        <a href="#journal">The Journal</a>
+        <a href="#enquiries">Private Enquiries</a>
+      </div>
+
+      <div class="footer-contact">
+        <h3>CONNECT</h3>
+
+        <a href="#enquiries">Contact Us</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AVATARA. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

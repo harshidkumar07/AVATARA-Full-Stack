@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Login | AVATARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="login-visual">
+        <div class="visual-overlay"></div>
+
+        <div class="visual-content">
+          <a href="../index.html" class="brand">AVATARA<span>.</span></a>
+
+          <div class="visual-heading">
+            <span class="eyebrow">PRIVATE MANAGEMENT PORTAL</span>
+            <h1>Spaces Beyond<br />Ordinary.</h1>
+            <p>A private workspace for managing the AVATARA experience.</p>
+          </div>
+
+          <span class="visual-footer">DESIGNED FOR EXCEPTIONAL LIVING</span>
+        </div>
+      </section>
+
+      <section class="login-section">
+        <div class="login-container">
+          <div class="mobile-brand">AVATARA<span>.</span></div>
+
+          <div class="login-heading">
+            <span class="eyebrow">ADMINISTRATION</span>
+            <h2>Welcome back.</h2>
+            <p>Sign in to access your workspace.</p>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="username">USERNAME</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password">PASSWORD</label>
+
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="toggle-password"
+                >
+                  SHOW
+                </button>
+              </div>
+            </div>
+
+            <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+            <button type="submit" id="loginButton" class="login-button">
+              <span>Sign In</span>
+              <span class="button-arrow">↗</span>
+            </button>
+          </form>
+
+          <div class="login-bottom">
+            <span>SECURE ADMIN ACCESS</span>
+            <span>© AVATARA</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
