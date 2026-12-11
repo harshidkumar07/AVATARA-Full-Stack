@@ -1,11 +1,9 @@
 package com.avatara.backend.service;
 
 import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import com.avatara.backend.entity.Enquiry;
 import com.avatara.backend.repository.EnquiryRepository;
 

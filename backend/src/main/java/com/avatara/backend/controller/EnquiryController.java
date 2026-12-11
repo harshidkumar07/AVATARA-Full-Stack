@@ -2,13 +2,10 @@ package com.avatara.backend.controller;
 
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import jakarta.validation.Valid;
-
 import com.avatara.backend.entity.Enquiry;
 import com.avatara.backend.service.EnquiryService;
 
@@ -56,10 +53,10 @@ public class EnquiryController {
             @PathVariable Long id,
             @RequestBody StatusUpdateRequest request) {
 
-        Enquiry updatedEnquiry = enquiryService.updateStatus(
+            Enquiry updatedEnquiry = enquiryService.updateStatus(
                 id, request.status());
 
-        return ResponseEntity.ok(updatedEnquiry);
+            return ResponseEntity.ok(updatedEnquiry);
     }
 
     // Delete Enquiry
