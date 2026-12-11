@@ -22,28 +22,54 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
 
         http
             .cors(Customizer.withDefaults())
+
             .csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+                .csrfTokenRepository(
+                    CookieCsrfTokenRepository.withHttpOnlyFalse()
+                )
+                .csrfTokenRequestHandler(
+                    new CsrfTokenRequestAttributeHandler()
+                )
                 .ignoringRequestMatchers(request ->
                     "POST".equals(request.getMethod()) &&
-                    ("/api/enquiries".equals(request.getServletPath()) ||
-                     "/api/admin/login".equals(request.getServletPath()))
+                    "/api/enquiries".equals(request.getServletPath())
                 )
             )
+
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.POST, "/api/enquiries").permitAll()
-                .requestMatchers("/api/admin/login", "/api/admin/csrf").permitAll()
-                .anyRequest().authenticated()
+                // Public enquiry submission
+                .requestMatchers(
+                    HttpMethod.POST, "/api/enquiries"
+                ).permitAll()
+
+                // Public authentication endpoints
+                .requestMatchers(
+                    "/api/admin/login",
+                    "/api/admin/csrf"
+                ).permitAll()
+
+                // All other admin endpoints require ADMIN role
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                // Enquiry management requires ADMIN role
+                .requestMatchers("/api/enquiries/**").hasRole("ADMIN")
+
+                // Protect any future endpoints by default
+                .anyRequest().hasRole("ADMIN")
             )
+
             .formLogin(form -> form.disable())
             .httpBasic(basic -> basic.disable())
+
             .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                .sessionCreationPolicy(
+                    SessionCreationPolicy.IF_REQUIRED
+                )
             );
 
         return http.build();
@@ -78,6 +104,7 @@ public class SecurityConfig {
                 new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
+
         return source;
     }
 

@@ -12,17 +12,23 @@ import org.springframework.stereotype.Service;
 public class AdminUserDetailsService implements UserDetailsService {
 
     private final String adminUsername;
-    private final String adminPassword;
-    private final PasswordEncoder passwordEncoder;
+    private final String encodedAdminPassword;
 
     public AdminUserDetailsService(
             @Value("${ADMIN_USERNAME}") String adminUsername,
             @Value("${ADMIN_PASSWORD}") String adminPassword,
             PasswordEncoder passwordEncoder) {
 
+        if (adminUsername == null || adminUsername.isBlank()
+                || adminPassword == null || adminPassword.isBlank()) {
+            throw new IllegalStateException(
+                    "Admin credentials must not be empty."
+            );
+        }
+
         this.adminUsername = adminUsername;
-        this.adminPassword = adminPassword;
-        this.passwordEncoder = passwordEncoder;
+        this.encodedAdminPassword =
+                passwordEncoder.encode(adminPassword);
     }
 
     @Override
@@ -30,12 +36,14 @@ public class AdminUserDetailsService implements UserDetailsService {
             throws UsernameNotFoundException {
 
         if (!adminUsername.equals(username)) {
-            throw new UsernameNotFoundException("Admin account not found");
+            throw new UsernameNotFoundException(
+                    "Admin account not found"
+            );
         }
 
         return User.builder()
                 .username(adminUsername)
-                .password(passwordEncoder.encode(adminPassword))
+                .password(encodedAdminPassword)
                 .roles("ADMIN")
                 .build();
     }

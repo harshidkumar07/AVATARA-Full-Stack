@@ -17,6 +17,7 @@ public class EnquiryService {
     }
 
     public Enquiry saveEnquiry(Enquiry enquiry) {
+        enquiry.setId(null);
         enquiry.setStatus("NEW");
         enquiry.setCreatedAt(null);
 
