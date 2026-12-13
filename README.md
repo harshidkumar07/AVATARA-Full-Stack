@@ -6,7 +6,9 @@ AVATARA is a website concept inspired by contemporary architecture and luxury li
 
 The project focuses on bringing thoughtful interface design and practical full-stack functionality together.
 
-## Preview
+## Live Preview
+
+**Live Website:** https://avatara-frontend.parmarharshid23.workers.dev
 
 ![AVATARA Homepage](screenshots/homepage.jpg)
 
@@ -30,7 +32,7 @@ AVATARA addresses these challenges through:
 
 ## Features
 
-Frontend
+### Frontend
 
 - Responsive website and interactive navigation.
 - Architecture-focused visual presentation.
@@ -38,70 +40,96 @@ Frontend
 - Interactive journal reader.
 - Enquiry form with validation and submission feedback.
 
-Admin Interface
+### Admin Interface
 
 - Separate admin login interface.
-- Admin dashboard interface.
+- Secure admin authentication.
+- Dashboard with enquiry statistics.
+- View and manage visitor enquiries.
+- Update enquiry statuses.
 
-Backend
+### Backend
 
 - Spring Boot REST APIs for enquiry management.
-- MySQL integration using Spring Data JPA and Hibernate.
+- MySQL-compatible database integration using Spring Data JPA and Hibernate.
 - Layered architecture with controllers, services, repositories, and entities.
 - Request validation and centralized exception handling.
-- Spring Security configuration and admin authentication components.
+- Spring Security configuration and admin authentication.
 
 ## Tech Stack
 
-| Area       | Technologies               |
-| ---------- | -------------------------- |
-| Frontend   | HTML5, CSS3, JavaScript    |
-| Backend    | Java 21, Spring Boot       |
-| Database   | MySQL                      |
-| ORM        | Spring Data JPA, Hibernate |
-| Security   | Spring Security            |
-| Build Tool | Maven                      |
+| Area | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Java 21, Spring Boot |
+| Database | MySQL, TiDB Cloud |
+| ORM | Spring Data JPA, Hibernate |
+| Security | Spring Security |
+| Build Tool | Maven |
+| Frontend Hosting | Cloudflare Workers |
+| Backend Hosting | Render |
+| Database Hosting | TiDB Cloud |
 
 ## Architecture
 
-AVATARA uses a layered backend architecture. The frontend communicates with REST endpoints, while the backend processes requests and interacts with MySQL through Spring Data JPA.
+AVATARA uses a layered backend architecture. The frontend communicates with REST endpoints through a Cloudflare Worker, while the Spring Boot backend processes requests and interacts with the MySQL-compatible database through Spring Data JPA.
 
-Frontend
-HTML / CSS / JavaScript
-|
-| HTTP Requests
-v
+```text
+User Browser
+     |
+     v
+Cloudflare Worker
+Frontend + API Proxy
+     |
+     v
+Render
 Spring Boot REST API
-|
-v
+     |
+     v
 Service Layer
-|
-v
+     |
+     v
 Repository Layer
 Spring Data JPA
-|
-v
-MySQL Database
+     |
+     v
+TiDB Cloud
+MySQL-compatible Database
 avatara_db
+```
 
 ## API Overview
 
-| Method | Endpoint         | Description               |
-| ------ | ---------------- | ------------------------- |
-| POST   | `/api/enquiries` | Submit a new enquiry      |
-| GET    | `/api/enquiries` | Retrieve stored enquiries |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/enquiries` | Submit a new enquiry |
+| GET | `/api/enquiries` | Retrieve stored enquiries (admin access) |
+| PATCH | `/api/enquiries/{id}/status` | Update enquiry status (admin access) |
+| DELETE | `/api/enquiries/{id}` | Delete an enquiry (admin access) |
 
 Example request:
 
+```json
 {
-"name": "John Doe",
-"email": "john@example.com",
-"phone": "9876543210",
-"residence": "Mountain Residence",
-"message": "I would like to know more about this residence."
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "9876543210",
+  "residence": "Mountain Residence",
+  "message": "I would like to know more about this residence."
 }
+```
 
 The API validates submitted information and returns appropriate responses, including `201 Created` for successful submissions and `400 Bad Request` for validation errors.
+
+## Deployment
+
+AVATARA is deployed using three services:
+
+- **Cloudflare Workers:** Hosts the frontend and forwards API requests to the backend.
+- **Render:** Hosts the Spring Boot backend using Docker.
+- **TiDB Cloud:** Provides the managed MySQL-compatible database.
+
+The deployed application uses environment variables for database credentials and admin authentication. Sensitive credentials are configured in the hosting environment and are not included in the repository.
 
 ## Run Locally
 
@@ -114,19 +142,24 @@ The API validates submitted information and returns appropriate responses, inclu
 
 ### 1. Clone the repository
 
+```bash
 git clone <YOUR-REPOSITORY-URL>
 cd AVATARA-Full-Stack
+```
 
 ### 2. Create the database
 
+```sql
 CREATE DATABASE avatara_db;
+```
 
 ### 3. Configure environment variables
 
-The backend uses environment variables for database access and admin authentication. Set them before starting the backend.
+The backend uses environment variables for database access and admin authentication.
 
 On macOS or Linux:
 
+```bash
 export DB_USERNAME=root
 read -s "DB_PASSWORD?Enter MySQL password: "
 export DB_PASSWORD
@@ -134,24 +167,27 @@ export DB_PASSWORD
 export ADMIN_USERNAME=your_admin_username
 read -s "ADMIN_PASSWORD?Enter admin password: "
 export ADMIN_PASSWORD
+```
 
 Use your own credentials locally. Do not commit passwords or secret values to GitHub.
 
 ### 4. Start the backend
 
+```bash
 cd backend
 ./mvnw spring-boot:run
+```
 
 The backend runs locally on port `8080`.
 
 ### 5. Open the frontend
 
-You can open `frontend/index.html` in a browser for the main website.
+Serve the frontend through a local HTTP server:
 
-For the admin interface, serve the frontend through a local HTTP server:
-
+```bash
 cd frontend
 python3 -m http.server 8000
+```
 
 Then open:
 
@@ -168,12 +204,10 @@ Keep the backend running on port `8080` while using the website.
 
 ## Project Status
 
-Functionally complete and tested locally.
+**Deployed and Functionally Complete.**
 
-AVATARA is a portfolio project exploring full-stack development, frontend experience design, REST API integration, and database operations.
-
-Not yet deployed publicly.
+AVATARA is a full-stack portfolio project demonstrating frontend experience design, REST API development, authentication, database operations, and cloud deployment.
 
 ---
 
-AVATARA — Spaces Beyond Ordinary.
+**AVATARA — Spaces Beyond Ordinary.**
