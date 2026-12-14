@@ -8,7 +8,7 @@ The project combines thoughtful interface design with practical full-stack devel
 
 ## Live Preview
 
-**Live Website:** [Visit AVATARA](https://avatara-frontend.parmarshid23.workers.dev)
+**Live Website:** [Visit AVATARA](https://avatara-frontend.parmarharshid23.workers.dev)
 
 ![AVATARA Homepage](screenshots/homepage.jpg)
 
