@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/enquiries";
+const API_URL = "/api/enquiries";
 
 // Journal articles
 const articles = [

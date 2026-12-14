@@ -87,7 +87,8 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(Arrays.asList(
             "http://127.0.0.1:5500",
-            "http://127.0.0.1:8000"
+            "http://127.0.0.1:8000",
+            "https://avatara-frontend.parmarharshid23.workers.dev"
         ));
 
         config.setAllowedMethods(Arrays.asList(
