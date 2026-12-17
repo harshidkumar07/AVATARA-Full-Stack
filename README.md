@@ -1,6 +1,6 @@
 # AVATARA — Spaces Beyond Ordinary
 
-A full-stack luxury real-estate experience built with Java, Spring Boot, MySQL, HTML, CSS, and JavaScript.
+A full-stack luxury real-estate experience built with Java 21, Spring Boot, MySQL, HTML, CSS, and JavaScript.
 
 AVATARA is a real-estate website concept inspired by contemporary architecture and refined living. It brings together an elegant property discovery experience and a functional enquiry management system, allowing visitors to explore residences and connect with the property team.
 
@@ -8,7 +8,9 @@ The project combines thoughtful interface design with practical full-stack devel
 
 ## Live Preview
 
-**Live Website:** [Visit AVATARA](https://avatara-frontend.parmarharshid23.workers.dev)
+**Live Website:** [Visit AVATARA](https://avatara-frontend.parmarshid23.workers.dev)
+
+## Screenshots
 
 ![AVATARA Homepage](screenshots/homepage.jpg)
 
@@ -58,17 +60,17 @@ AVATARA approaches this through:
 
 ## Tech Stack
 
-| Area             | Technologies               |
-| ---------------- | -------------------------- |
-| Frontend         | HTML5, CSS3, JavaScript    |
-| Backend          | Java 21, Spring Boot       |
-| Database         | MySQL, TiDB Cloud          |
-| ORM              | Spring Data JPA, Hibernate |
-| Security         | Spring Security            |
-| Build Tool       | Maven                      |
-| Frontend Hosting | Cloudflare Workers         |
-| Backend Hosting  | Render                     |
-| Database Hosting | TiDB Cloud                 |
+| Area | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Java 21, Spring Boot |
+| Database | MySQL, TiDB Cloud |
+| ORM | Spring Data JPA, Hibernate |
+| Security | Spring Security |
+| Build Tool | Maven |
+| Frontend Hosting | Cloudflare Workers |
+| Backend Hosting | Render |
+| Database Hosting | TiDB Cloud |
 
 ## Architecture
 
@@ -99,12 +101,12 @@ MySQL-compatible Database
 
 ## API Overview
 
-| Method | Endpoint                     | Description                          |
-| ------ | ---------------------------- | ------------------------------------ |
-| POST   | `/api/enquiries`             | Submit a new enquiry                 |
-| GET    | `/api/enquiries`             | Retrieve enquiries (admin access)    |
-| PATCH  | `/api/enquiries/{id}/status` | Update enquiry status (admin access) |
-| DELETE | `/api/enquiries/{id}`        | Delete an enquiry (admin access)     |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/enquiries` | Submit a new enquiry |
+| GET | `/api/enquiries` | Retrieve enquiries (admin access) |
+| PATCH | `/api/enquiries/{id}/status` | Update enquiry status (admin access) |
+| DELETE | `/api/enquiries/{id}` | Delete an enquiry (admin access) |
 
 ### Example Request
 
@@ -142,7 +144,7 @@ Database credentials and admin authentication details are configured through env
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR-REPOSITORY-URL>
+git clone https://github.com/harshidkumar07/AVATARA-Full-Stack.git
 cd AVATARA-Full-Stack
 ```
 
@@ -206,6 +208,18 @@ Keep the backend running on port `8080` while using the website.
 **Deployed and Functionally Complete**
 
 AVATARA demonstrates frontend experience design, REST API development, backend security, database operations, and cloud deployment in a complete full-stack application.
+
+## Author
+
+**Harshid Kumar**
+
+[GitHub Profile](https://github.com/harshidkumar07)
+
+## Copyright
+
+Copyright (c) 2026 Harshid Kumar. All rights reserved.
+
+No license is granted to copy, modify, distribute, or reuse this project's source code without prior written permission from the author.
 
 ---
 
